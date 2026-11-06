@@ -34,11 +34,19 @@ function HelloComponent(){
     return <h1>hello form functional component</h1>
 }
 
+function imperativeHeader(){
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Hello, Imperactive Coding (DOM)';
+    h1.setAttribute('class', 'header');
+    document.getElementById('root').appendChild(h1);
+}
+imperativeHeader()
+
 createRoot(
     document.getElementById('root')
 ).render(
-    <div>
-        <BootstrapNavbar></BootstrapNavbar>
-        <HelloComponent/>
-    </div>
+    createElement('h1', 
+        {className: 'header'}, 
+        'hello, Declarative Coding'
+    )
 )
