@@ -1,14 +1,8 @@
-import {createRoot} from 'react-dom/client'
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
 
+const header = createElement('h1',null, 'hello from createElement')
 createRoot(
-    document.querySelector('#root')
-).render(
-    <div>
-        <h1>Favourite food</h1>
-        <ul>
-            <li>Waakye</li>
-            <li>Kenkey</li>
-            <li>Jollof</li>
-        </ul>
-    </div>
-)
+    document.getElementById('root')
+).render(header)
+console.log(header)
