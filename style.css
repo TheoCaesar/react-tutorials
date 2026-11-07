@@ -1,0 +1,42 @@
+body { 
+    background-color: blueviolet;
+    display: flex;
+    justify-content: center; 
+}
+
+.card {
+    border: 5px solid white;
+    border-radius: 25px;
+    background-color: rgb(56, 56, 56);
+    color: rgb(255, 255, 255);
+    margin: 30px;
+    max-width:500px;
+}
+
+.title{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 30px;
+    border-radius: 25px 25px 0 0;
+    background-color: black;
+    img {
+        width: 50px;
+    }   
+}
+
+.title h3{  color: aqua;}
+.content {    margin: 30px;}
+.content h1 {    font-weight: 700;}
+
+.content li {
+    line-height: 1.5rem;
+    word-spacing: 2px;
+    letter-spacing: 1ptx;
+}
+
+.content ul li::marker {
+    font-size: 25px;
+    margin-right: 5px;
+    color: aqua;
+}
