@@ -1,35 +1,30 @@
-import { createRoot } from 'react-dom/client';
+/**
+ * challenge - create a custom "Page" component
+ * 
+ * it should return an ordered list with the 
+ * reasons why you're excited to learn React
+ * 
+ */
+import {createRoot} from 'react-dom/client';
 
-function Logo() {
+function Page(){
     return (
-        <img src='https://logos-world.net/wp-content/uploads/2023/08/React-Logo-500x281.png' alt='logo'/>
-    )
-}
-function Title() {
-    return (
-        <div className='title'>
-            <Logo/>
-            <h3>ReactFacts</h3>
-        </div>
-    )
-}
-function Content(){
-    return ( 
-        <div className='content'>
-            <h1>Fun facts about React</h1>
-            <ul>
-                <li>Was first released in 2013</li>
-                <li>was originally created by Jordan Walke</li>
-                <li>Has well over 100K stars on GitHub  </li>
-                <li>Is maintained by Meta</li>
-                <li>Powers thousands of enterprise apps, including mobile apps</li>
+        <section>
+            <header className='title'>
+                <img src='https://logos-world.net/wp-content/uploads/2023/08/React-Logo-500x281.png' width='50px' alt='logo'/>
+                <h1>Reasons to learn React</h1>
+            </header>
+            <ul className='content'>
+                <li>Exciting Opportunities</li>
+                <li>Grand community</li>
+                <li>Relatively easy to study & use</li>
             </ul>
-        </div>
+            <footer>&copy; Nexanova development. All rights reserved</footer>
+        </section>
     )
 }
-createRoot(document.getElementById('root')).render(
-    <section className='card'>
-        <Title/>
-        <Content/>
-    </section>
+createRoot(
+        document.getElementById('root')
+    ).render(
+    <Page/>
 )

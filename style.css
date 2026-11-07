@@ -1,5 +1,5 @@
 body { 
-    background-color: blueviolet;
+    background-color: rgb(203, 168, 237);
     display: flex;
     justify-content: center; 
 }
@@ -17,16 +17,13 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 30px;
-    border-radius: 25px 25px 0 0;
-    background-color: black;
-    img {
-        width: 50px;
-    }   
+    border-radius: 25px ; 
+    background-color: white;
+    padding-inline: 10px;
 }
 
-.title h3{  color: aqua;}
-.content {    margin: 30px;}
+.title h1{  color: aqua;}
+.content {    margin: 5px;}
 .content h1 {    font-weight: 700;}
 
 .content li {
@@ -39,4 +36,13 @@ body {
     font-size: 25px;
     margin-right: 5px;
     color: aqua;
+}
+
+footer {
+    font-size: small;
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding: 5px;
+    border-radius: 10px;
 }
