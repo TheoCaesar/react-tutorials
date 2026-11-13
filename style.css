@@ -46,3 +46,22 @@ footer {
     padding: 5px;
     border-radius: 10px;
 }
+
+.menu {
+    display: flex;
+    gap: 5px;
+}
+
+.menu .menu-item {
+    list-style-type: none;
+    
+}
+
+.menu-item:hover {
+    color: red;
+    font-size: 1.1em;
+}
+
+.logo {
+    width: 50px;
+}
