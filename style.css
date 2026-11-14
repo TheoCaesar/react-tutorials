@@ -1,8 +1,17 @@
+:root {
+    --background: #fff;
+    --dark-bg: rgb(16, 16, 84);
+    --text-color: #1a1a1a;
+    --accent: #61dafb;    
+    --shadow: 1px 10px 5px 0px rgba(25, 6, 6, 0.945);
+    color-scheme: light dark;
+}
+
 * {
-  font-family: "Inter", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
 }
 
 .container {
@@ -10,27 +19,31 @@
     max-width: 700px;
 }
 
-header {
+header.wrapper {
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 2px 8px 5px 0px gray;
+    box-shadow: var(--shadow);
+    background-color: #21222A !important;
 }
 
-.wrapper { padding: 20px; }
+.wrapper { 
+    padding: 20px; 
+    background-color: #43444cf0 !important;
+}
 
 header .logo { width: 80px; }
 
-header h1 { font-weight: 600; }
+header h1 { font-weight: 600; color: var(--accent); }
 
 main.wrapper {
-    /* background-image:url(https://logos-world.net/wp-content/uploads/2023/08/React-Logo-500x281.png);
-    background-size: 220px;
+    background-image:url(https://logos-world.net/wp-content/uploads/2023/08/React-Logo-500x281.png);
+    background-size: 195px;
     background-position-x: 125%;
     background-position-y: 40%;
-    background-repeat: no-repeat; */
-    background:  no-repeat 125% 40% url(https://img.icons8.com/?size=100&id=58811&format=png&color=4D4D4D);
-    background-size: 195px;
+    background-repeat: no-repeat; 
+    color: white;
+
 }
 
 main.wrapper > h1 { 
@@ -45,7 +58,7 @@ main.wrapper > h1 {
 }
 
 li.list-item::marker{
-    color: aqua;
+    color: var(--accent);
     font-size: 30px;
     margin-right: 8px;;
 }
