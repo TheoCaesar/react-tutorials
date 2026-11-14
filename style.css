@@ -1,67 +1,52 @@
-body { 
-    background-color: rgb(203, 168, 237);
-    display: flex;
-    justify-content: center; 
+* {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
 }
 
-.card {
-    border: 5px solid white;
-    border-radius: 25px;
-    background-color: rgb(56, 56, 56);
-    color: rgb(255, 255, 255);
-    margin: 30px;
-    max-width:500px;
+.container {
+    margin: 0 auto;
+    max-width: 700px;
 }
 
-.title{
+header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    border-radius: 25px ; 
-    background-color: white;
-    padding-inline: 10px;
-}
-
-.title h1{  color: aqua;}
-.content {    margin: 5px;}
-.content h1 {    font-weight: 700;}
-
-.content li {
-    line-height: 1.5rem;
-    word-spacing: 2px;
-    letter-spacing: 1ptx;
-}
-
-.content ul li::marker {
-    font-size: 25px;
-    margin-right: 5px;
-    color: aqua;
-}
-
-footer {
-    font-size: small;
-    text-align: center;
-    background-color: black;
-    color: white;
-    padding: 5px;
-    border-radius: 10px;
-}
-
-.menu {
-    display: flex;
     gap: 5px;
+    box-shadow: 2px 8px 5px 0px gray;
 }
 
-.menu .menu-item {
-    list-style-type: none;
-    
+.wrapper { padding: 20px; }
+
+header .logo { width: 80px; }
+
+header h1 { font-weight: 600; }
+
+main.wrapper {
+    /* background-image:url(https://logos-world.net/wp-content/uploads/2023/08/React-Logo-500x281.png);
+    background-size: 220px;
+    background-position-x: 125%;
+    background-position-y: 40%;
+    background-repeat: no-repeat; */
+    background:  no-repeat 125% 40% url(https://img.icons8.com/?size=100&id=58811&format=png&color=4D4D4D);
+    background-size: 195px;
 }
 
-.menu-item:hover {
-    color: red;
-    font-size: 1.1em;
+main.wrapper > h1 { 
+    margin-left: 20px;
+    font-weight: 700;
 }
 
-.logo {
-    width: 50px;
+.list-item {
+    line-height: 25px;
+    word-spacing: 2px;
+    margin-block: 2px;
 }
+
+li.list-item::marker{
+    color: aqua;
+    font-size: 30px;
+    margin-right: 8px;;
+}
+
