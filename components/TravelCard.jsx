@@ -1,5 +1,7 @@
-export default function TravelCard({ site}){
-    const {country, location, name, openDate, closeDate, description, img }= site
+export default function TravelCard(props){
+    const {
+        country, location, name, 
+        openDate, closeDate, description, img }= props
     return (
         <article className="card">
             <div className="image">

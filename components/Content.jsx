@@ -5,7 +5,7 @@ export default function Content(){
         return (
             <TravelCard 
                 key={site.id}
-                site={site}
+                {...site}
             />
         )
     });
