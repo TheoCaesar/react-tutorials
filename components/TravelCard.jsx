@@ -1,25 +1,22 @@
-export default function TravelCard(){
+export default function TravelCard({
+    country, location, name, openDate, closeDate, description, img
+}){
     return (
         <article className="card">
             <div className="image">
-                <img src="../images/fiji.jpg" alt="site-image" />
+                <img src={img.src}  alt={img.alt}/>
             </div>
             <div className="info">
                 <div className="intro">
                     <p className="location"> 
-                        <span className="country">📍japan</span> 
-                        <small className="link">View on Google Maps</small>
+                        <span className="country">📍{country}</span> 
+                        <a href={location} className="link"><small>View on Google Maps</small></a>
                     </p>
-                    <h1>mount fiji</h1>
+                    <h1>{name}</h1>
                 </div>
                 <div className="about">
-                    <p className="date">27 May, 2021 - 8 Jun, 2021</p>
-                    <p className='description'>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-                        Voluptates officiis laudantium omnis sed recusandae eligendi earum. 
-                        Libero fugit, vel explicabo quam excepturi, dignissimos ratione cum 
-                        exercitationem accusamus pariatur aliquam quaerat?
-                    </p>
+                    <p className="date">{openDate} - {closeDate} </p>
+                    <p className='description'>{description}  </p>
                 </div>
             </div>
         </article>
