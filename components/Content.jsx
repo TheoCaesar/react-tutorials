@@ -5,13 +5,7 @@ export default function Content(){
         return (
             <TravelCard 
                 key={site.id}
-                country={site.country}
-                location={site.location}
-                img={site.img}
-                name={site.name}
-                openDate={site.openDate}
-                closeDate={site.closeDate}
-                description={site.description}
+                site={site}
             />
         )
     });
