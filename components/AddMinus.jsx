@@ -4,12 +4,14 @@ export default function AddMinus(){
 
     function handleAdditon(){
         console.log('adding to ' + count)
-        setCount(count+1);
+        // setCount(function (prevCount) {return ++prevCount});
+        setCount(prevCount => ++prevCount);
     }
     function handleSubtraction(){
         if (count > 0){
             console.log('less from ' + count)
-            setCount(count-1);
+            // setCount(function(prevCount) {return prevCount--}); //error
+            setCount(function(prevCount) {return --prevCount});
         } else {
             console.log('Cant go below 0')
         }
@@ -19,15 +21,17 @@ export default function AddMinus(){
         <div className="container">
             <h1>How many times will Bob say "state" in this section? </h1>
             <main>
-                <div className="controls">
-                    <p onClick={handleSubtraction}>➖</p>
+                <div onClick={handleSubtraction} 
+                    className="controls">
+                    <p>➖</p>
                 </div>
                 <div className="wrapper">
                     <p className="main-content">{count}
                     </p>
                 </div>
-                <div className="controls">
-                    <p onClick={handleAdditon}> ➕ </p>
+                <div className="controls" 
+                    onClick={handleAdditon}>
+                    <p> ➕ </p>
                 </div>
             </main>
             
