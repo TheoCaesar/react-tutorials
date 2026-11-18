@@ -75,3 +75,7 @@ form button::before {
     margin-right:   10px ;
     font-weight: bold;
 }
+
+.ingredient-list {
+    padding: 15px 35px;
+}
