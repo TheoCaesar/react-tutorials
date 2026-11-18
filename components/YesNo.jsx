@@ -1,25 +1,6 @@
 import React from "react";
 
-export default function YesNo() {
-     const divStyle={
-        color :"white", 
-        backgroundColor :"#2b2a2b", 
-        border: "10px solid white",
-        borderRadius: "20px",
-        margin: "50px auto",
-        padding: "50px",
-        minWidth: '200px',
-        textAlign: 'center',
-        display: 'flex',
-        flexDirection: 'column',
-            alignItems: 'center',
-        justifyContent: 'center'
-    }
-    const boolStyle={
-        borderRadius: '50%',  width: "100px",   height: "100px",
-        backgroundColor: '#fff', display: 'flex',
-        alignItems: 'center', justifyContent: 'center'
-    }
+export default function YesNo() {        
     let bool = false;
     let onezero = 1
     const [
@@ -32,15 +13,11 @@ export default function YesNo() {
         setIsImportant(val);
     }
     return(
-        <div style={divStyle}>
+        <div className="container">
             <h1>Is state important to know???</h1>
-            <div style={boolStyle}>
-                <p style={{
-                    color: '#2b2a2b',
-                    fontSize: "50px",
-                    fontWeight: "bold"
-                }}
-                onClick={handleClick}
+            <div className='wrapper'>
+                <p className="main-content"  
+                    onClick={handleClick}
                 >{isImportant}</p>
             </div>
         </div>

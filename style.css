@@ -1,0 +1,60 @@
+.container {
+    color :white; 
+    background-color: #2b2a2b; 
+    border: 10px solid white;
+    border-radius: 20px;
+    margin: 50px auto;
+    padding: 50px;
+    min-width: 200px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center
+}
+
+main {
+    display: flex;
+    align-items: end;
+    position: relative; 
+    width: fit-content;
+    padding-inline :50px;
+}
+
+.wrapper {
+    border-radius: 50%;  
+    width: 100px;   
+    height: 100px;
+    background-color: #fff; 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+
+.main-content {
+    color: #2b2a2b;
+    font-size: 50px;
+    font-weight: bold;     
+}
+
+.controls  {
+    width: 60px;
+    height: 60px;
+    background-color: rgb(236, 240, 187);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 20px;
+    position: absolute;
+    bottom: -15px;
+    border: 5px solid rgb(190, 68, 217);
+}
+
+.controls:first-child {
+    left: 5px;
+}
+
+.controls:last-child {
+    right: 5px;
+}
