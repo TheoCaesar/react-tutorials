@@ -1,16 +1,11 @@
 import React from "react";
 
 export default function YesNo() {        
-    let bool = false;
-    let onezero = 1
-    const [
-        isImportant, setIsImportant
-    ] = React.useState('No')
+    const [ isImportant, setIsImportant
+    ] = React.useState(true)
 
     function handleClick(){
-        let isEven =  ++onezero % 2 == 0
-        let val = isEven ? 'Yes' : 'No'
-        setIsImportant(val);
+        setIsImportant(prevValue => !prevValue);
     }
     return(
         <div className="container">
@@ -18,7 +13,7 @@ export default function YesNo() {
             <div className='wrapper'>
                 <p className="main-content"  
                     onClick={handleClick}
-                >{isImportant}</p>
+                >{isImportant ? 'Yes' : 'No'}</p>
             </div>
         </div>
     )
