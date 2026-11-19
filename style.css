@@ -1,3 +1,5 @@
+* {margin: 0;padding: 0;box-sizing: border-box;font-family: sans-serif;}
+
 .container {
     color :white; 
     background-color: #2b2a2b; 
@@ -71,4 +73,56 @@ main {
     color: black;
     cursor: pointer;
     font-weight: bold;
+}
+
+/* favourites */
+.favourites {
+    background-color:  rgb(42, 142, 3);
+    color: white;
+    font-size: 15px;
+    form {
+        font-size: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        position: relative;
+        
+
+        input {
+            padding: 12px;
+            border-radius: 5px;
+
+        }
+       
+        button.action-btn{
+            border-radius: 5px;
+            border: 2px solid white;
+            padding: 10px 30px;
+            text-transform: capitalize;
+        }
+
+        p.action-btn {
+            width: 50px;
+            height: 50px;
+            font-size: 25px;
+            border: 2px solid rgb(245, 245, 245);
+            position: absolute;
+            right: -55px;
+            padding-top: 5px;
+            border-radius: 50%;
+        }
+
+        p.action-btn:hover {
+            background-color: white;
+            cursor: pointer;
+        }
+
+    }
+
+    .action-btn + div {
+        border:  2px solid red;
+        margin: 20px;
+        text-align: left;
+    }
 }
