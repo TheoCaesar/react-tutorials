@@ -21,7 +21,7 @@ export default function AddMinus(){
                     className="controls">
                     <p>➖</p>
                 </div>
-                <div className="wrapper">
+                <div className="round-wrapper">
                     <p className="main-content">{count}
                     </p>
                 </div>

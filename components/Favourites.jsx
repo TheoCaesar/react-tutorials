@@ -24,7 +24,6 @@ export default function Favourites (){
         const filteredItems = coupleFavs.filter(item => !myFavs.includes(item))
         if (filteredItems.length){
             setMyFavs((prevValue)=>[...prevValue, filteredItems[0]]);
-            coupleFavs = coupleFavs.slice(1)
         }
 
         console.log(filteredItems)

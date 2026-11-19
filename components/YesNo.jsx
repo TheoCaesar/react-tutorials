@@ -10,7 +10,7 @@ export default function YesNo() {
     return(
         <div className="container">
             <h1>Is state important to know???</h1>
-            <div className='wrapper'>
+            <div className='round-wrapper'>
                 <p className="main-content"  
                     onClick={handleClick}
                 >{isImportant ? 'Yes' : 'No'}</p>

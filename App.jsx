@@ -1,4 +1,5 @@
 import AddMinus from "./components/AddMinus";
+import ContactCard from "./components/ContactCard";
 import Favourites from "./components/Favourites";
 import YesNo from "./components/YesNo";
 
@@ -7,7 +8,8 @@ export default function App(){
         <>
             {/* <YesNo/> */}
             {/* <AddMinus/> */}
-            <Favourites/>
+            {/* <Favourites/> */}
+            <ContactCard/>
         </>
     )
 }
