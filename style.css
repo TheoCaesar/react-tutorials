@@ -203,7 +203,8 @@ main {
 .sign-up {
     background-color: cyan;
     color: black;
-
+    max-width: 500px;
+    margin: 20px auto;
     .wrapper {
         margin: 2em;
         /* border:  5px solid red; */

@@ -9,12 +9,20 @@ export default function SignupForm(){
         $event.currentTarget.reset() //clear form 
     }
 
+    function handleAction(data){
+        const email  = data.get('email');
+        const password  = data.get('password')
+        console.dir({password, email});
+    }
+
     return (
         <div className="container sign-up">
             <div className="wrapper">
-                <form method="POST" onSubmit={handleSubmit}>
+                {/* <form method="POST" onSubmit={handleSubmit}> */}
+                <form method="POST" action={handleAction}>
                     <label htmlFor="">Email</label>
-                    <input type="email" name='email' id='email' placeholder="jondoe@gmail.com" />
+                    <input type="email" name='email' id='email' 
+                        placeholder="jondoe@gmail.com" />
 
                     <br />
 
