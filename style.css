@@ -206,8 +206,7 @@ main {
     max-width: 500px;
     margin: 20px auto;
     .wrapper {
-        margin: 2em;
-        /* border:  5px solid red; */
+        margin: 1%;
         width: 100%;        
     }
 
@@ -221,10 +220,35 @@ main {
             margin-bottom: 5px;
         }
 
-        input, button {
+        input, button, textarea, select {
             border-radius: 35px;
             padding: 15px 35px;
             width: 100%;
+        }
+
+        fieldset {
+            width: 100%;
+            padding: 10px;
+            legend {
+                text-align: left;
+                padding: 10px;
+            }
+            label {
+                display: block;
+                /* border: 2px solid red; */
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding-inline: 10px;
+                input {
+                    width: fit-content;
+                }
+            }
+        }
+
+        .gender-wrapper {
+            display: flex;
+            gap: 5px;
         }
 
         button:hover {
