@@ -13,9 +13,17 @@ export default function Main() {
             $event.target[0].value='';
         }
     }
+
+    function handleAction(formdata){
+        const ingredient = formdata.get('new-ingredient');
+        if (ingredient){
+            setIngredients(prevIngredients => [...prevIngredients, ingredient])
+        }
+    }
     return (
         <main>
-            <form onSubmit={handleSubmit} style={{
+            {/* <form onSubmit={handleSubmit} style={{ */}
+            <form action={handleAction} style={{
                     display: "flex",
                     gap: "10px",
                     justifyContent: 'center',
