@@ -12,7 +12,7 @@ export default function AddMinus(){
     }
 
     const handleReset = () => setCount(0)
-
+    console.log("Addminus rendered")
     return (
         <div className="container">
             <h1>How many times will Bob say "state" in this section? </h1>
@@ -21,10 +21,7 @@ export default function AddMinus(){
                     className="controls">
                     <p>➖</p>
                 </div>
-                <div className="round-wrapper">
-                    <p className="main-content">{count}
-                    </p>
-                </div>
+                <CounterWrapper count={count}/>
                 
                 <div className="controls" 
                     onClick={handleAdditon}>
@@ -38,4 +35,12 @@ export default function AddMinus(){
             </div>
         </div>
     )
+}
+
+function CounterWrapper ({count}){
+    console.log("CounterWrapper rendered")
+    return <div className="round-wrapper">
+        <p className="main-content">{count}
+        </p>
+    </div>
 }
