@@ -1,8 +1,8 @@
 import { useState } from "react";
+import Recipe from "./Recipe";
 export default function Main() {
     const [ingredients, setIngredients] = useState([]);
     const listItems = ingredients.map(ing => <li key={ing}>{ing}</li>)
-
     function handleSubmit($event){
         $event.preventDefault();
         const formData = new FormData($event.currentTarget);
@@ -19,6 +19,10 @@ export default function Main() {
         if (ingredient){
             setIngredients(prevIngredients => [...prevIngredients, ingredient])
         }
+    }
+    const [recipeShown, setRecipeShown] = useState(false)
+    function toggleRecipeView(){
+        setRecipeShown(prevRecipeShown => !prevRecipeShown)
     }
     return (
         <main>
@@ -37,9 +41,18 @@ export default function Main() {
                 />
                 <button>add ingredient</button>
             </form>
-            <div className="ingredient-list">
-                <ul> {listItems} </ul>
-            </div>
+            {ingredients.length > 0 &&  <div className="ingredient-list">
+                <h1>Ingredients on hand:</h1>
+                <ul> {listItems} </ul>                
+                {ingredients.length > 4 &&  <div className="get-recipe-container">
+                    <div>
+                        <h3>Ready for a  recipe ?</h3>
+                        <p>Generate a recipe from your list of ingredients</p>
+                    </div>
+                    <button onClick={toggleRecipeView}>Get a recipe</button>
+                </div>}
+            </div>}
+            {recipeShown && <Recipe/>}
         </main>
     )
 }
