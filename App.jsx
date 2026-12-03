@@ -7,19 +7,23 @@ import Messages from "./components/Messages";
 import Navbar from "./components/PassingProps/siblings/Header";
 import Welcome from "./components/PassingProps/siblings/Welcome";
 import { useState } from "react";
+import Soundpad from "./components/sound-pads/Soundpad";
 export default function App(){
     const [name, setName] = useState("Joeboy");
 
    return (
         <>
-            <Navbar userName={name}/>
-            <Welcome userName={name}/>
-            {/* <YesNo/> */}
-            {/* <AddMinus/> */}
-            {/* <Favourites/> */}
-            {/* <ContactCard/> */}
-            {/* <SignupForm/> */}
-            {/* <Messages/> */}
+            <Soundpad/>
+            <>
+                {/* <Navbar userName={name}/>
+                <Welcome userName={name}/> */}
+                {/* <YesNo/> */}
+                {/* <AddMinus/> */}
+                {/* <Favourites/> */}
+                {/* <ContactCard/> */}
+                {/* <SignupForm/> */}
+                {/* <Messages/> */}
+            </>
         </>
     )
 }
