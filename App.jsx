@@ -9,9 +9,9 @@ export default function App(){
    return (
         <>
             {/* <YesNo/> */}
-            <AddMinus/>
+            {/* <AddMinus/> */}
             {/* <Favourites/> */}
-            {/* <ContactCard/> */}
+            <ContactCard/>
             {/* <SignupForm/> */}
             {/* <Messages/> */}
         </>
