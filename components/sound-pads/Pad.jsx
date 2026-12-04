@@ -1,14 +1,12 @@
 import { useState } from "react";
 
-function Pad({color, isOn}){
-    const [btnOn, setBtnOn] = useState(isOn)
-    function handleOnOffSwitch(){
-        setBtnOn(prevBtnOn => !prevBtnOn)
-    }
+function Pad({id,color, isOn, toggleOn}){
+    
     return <button 
         style={{backgroundColor: color}} 
-        className={btnOn ?  'on' : undefined}
-        onClick={handleOnOffSwitch}>            
+        className={isOn ?  'on' : undefined}
+        onClick={()=>toggleOn(id)}
+        >            
     </button>
 }
 

@@ -279,10 +279,33 @@ main {
             cursor: pointer;    
             opacity: 0.1;    
         }
+
+        button.on {
+            opacity: 1;
+        }    
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 10px; 
+        
+        button {
+            color: white;
+            border-radius: 5px;
+            margin-top: 30px;
+            padding: 15px 20px;
+            opacity: 1;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        button:first-child {
+            background-color: red;
+        }
+        button:last-child {
+            background-color: green;
+        }
     }
 
 
-    button.on {
-        opacity: 1;
-    }
 }
