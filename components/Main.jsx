@@ -1,8 +1,11 @@
 import { useState } from "react";
 import Recipe from "./Recipe";
 import Ingredients from "./Ingredients";
+import { getRecipeFromMistral } from "../ai";
 export default function Main() {
-    const [ingredients, setIngredients] = useState([]);
+    const [ingredients, setIngredients] = useState([
+        'pasta', 'ground beef', 'tomato paste', 'olive oil', 'pepper'
+    ]);
     function handleSubmit($event){
         $event.preventDefault();
         const formData = new FormData($event.currentTarget);
@@ -20,9 +23,11 @@ export default function Main() {
             setIngredients(prevIngredients => [...prevIngredients, ingredient])
         }
     }
-    const [recipeShown, setRecipeShown] = useState(false)
-    function toggleRecipeView(){
-        setRecipeShown(prevRecipeShown => !prevRecipeShown)
+    const [recipe, setRecipe] = useState("")
+    
+    async function getRecipe(){
+        const recipeMd = await getRecipeFromMistral(ingredients);
+        setRecipe(recipeMd)
     }
     return (
         <main>
@@ -42,9 +47,9 @@ export default function Main() {
             </form>
             {ingredients.length > 0 && <Ingredients 
                 ingredients={ingredients} 
-                handleFetch={toggleRecipeView}
+                handleFetch={getRecipe}
             />}                
-            {recipeShown && <Recipe/>}
+            {recipe && <Recipe recipe={recipe}/>}
         </main>
     )
 }
