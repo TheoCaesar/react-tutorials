@@ -3,9 +3,14 @@ import {useState} from 'react'
 export default function Main() {
     const [meme, setMeme] = useState({
         imgUrl: GOT,
-        topText: 'One does not simply',
-        bottomText: 'Walk into Mordor'
+        topText: 'One does not simply - ',
+        bottomText: 'Walk into Mordor ?'
     })
+
+    function handleChange(event){
+        const {name, value} = event.currentTarget;
+        setMeme(prevMeme => ({...prevMeme, [name]: value}))
+    }
     return (
         <main>
             <div className="form">
@@ -14,6 +19,7 @@ export default function Main() {
                         type="text"
                         placeholder="One does not simply"
                         name="topText"
+                        onChange={handleChange}
                     />
                 </label>
 
@@ -22,6 +28,7 @@ export default function Main() {
                         type="text"
                         placeholder="Walk into Mordor"
                         name="bottomText"
+                        onChange={handleChange}
                     />
                 </label>
                 <button>Get a new meme image 🖼</button>
