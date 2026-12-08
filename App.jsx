@@ -1,16 +1,11 @@
 import { useEffect, useState } from "react";
 
 export default function App(){
-    const line = '\n==============================================\n                                            '
     const [starWarsData, setStarWarsData] = useState(null);
     const [count, setCount] = useState(0);
     useEffect(()=> {
-            fetch('https://swapi.dev/api/people/1')
-            .then(response => response.json())
-            .then(data => setStarWarsData(data));
-            console.log('useEffect'+ line)
-
-        }, [count ]
+            console.log('useEffect ran')
+        }, []
     )
     console.log("rendered")
 
