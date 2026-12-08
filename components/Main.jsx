@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Recipe from "./Recipe";
 import Ingredients from "./Ingredients";
 import { getRecipeFromMistral } from "../ai";
@@ -26,10 +26,22 @@ export default function Main() {
     const [recipe, setRecipe] = useState("")
     const recipeSection = useRef(null);
     console.log(recipeSection)
-    async function getRecipe(){
-        const recipeMd = await getRecipeFromMistral(ingredients);
-        setRecipe(recipeMd)
+    // async function getRecipe(){
+    function getRecipe(){
+        // const recipeMd = await getRecipeFromMistral(ingredients);
+        // setRecipe(recipeMd)
+        setRecipe('recipeMd')
     }
+
+    useEffect(()=>{
+        if (recipe !== '' && recipeSection.current !== null)
+            // recipeSection.current.scrollIntoView()
+            // const recipePosition = recipeSection.current.getBoundingClientRect().top;
+            window.scroll({
+                top: recipeSection.current.getBoundingClientRect().top + 50, 
+                behavior:"smooth"
+            })
+    }, [recipeSection.current])
     return (
         <main>
             <form action={handleAction} style={{
