@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Recipe from "./Recipe";
 import Ingredients from "./Ingredients";
 import { getRecipeFromMistral } from "../ai";
@@ -24,7 +24,8 @@ export default function Main() {
         }
     }
     const [recipe, setRecipe] = useState("")
-    
+    const recipeSection = useRef(null);
+    console.log(recipeSection)
     async function getRecipe(){
         const recipeMd = await getRecipeFromMistral(ingredients);
         setRecipe(recipeMd)
@@ -46,6 +47,7 @@ export default function Main() {
                 <button>add ingredient</button>
             </form>
             {ingredients.length > 0 && <Ingredients 
+                reference={recipeSection}
                 ingredients={ingredients} 
                 handleFetch={getRecipe}
             />}                
