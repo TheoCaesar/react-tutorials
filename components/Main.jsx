@@ -9,6 +9,7 @@ export default function Main() {
     })
 
     const [listMemes, setListMemes] = useState([]);
+    const [randomMeme, setRandomMeme] = useState(null);
     useEffect(function (){
         console.log('effect ran')
         fetch('https://api.imgflip.com/get_memes')
@@ -16,37 +17,43 @@ export default function Main() {
             .then(body => setListMemes(body.data.memes))
             // .then()
     }, [])
-    console.log(listMemes)
     function handleChange(event){
         const {name, value} = event.currentTarget;
         setMeme(prevMeme => ({...prevMeme, [name]: value}))
     }
+    function getRandomMeme(){
+        const randomInt = Math.floor(Math.random()*100);
+        setRandomMeme(listMemes[randomInt])
+        console.dir({randomInt, randomMeme, li: listMemes[randomInt]})
+    }
     return (
         <main>
             <div className="form">
-                <label>Top Text
-                    <input
-                        type="text"
-                        placeholder="O "
-                        name="topText"
-                        onChange={handleChange}
-                        value={meme.topText}
-                    />
-                </label>
+                <>
+                    <label>Top Text
+                        <input
+                            type="text"
+                            placeholder="O "
+                            name="topText"
+                            onChange={handleChange}
+                            value={meme.topText}
+                        />
+                    </label>
 
-                <label>Bottom Text
-                    <input
-                        type="text"
-                        placeholder="Walk into Mordor"
-                        name="bottomText"
-                        onChange={handleChange}
-                        value={meme.bottomText}
-                    />
-                </label>
-                <button>Get a new meme image 🖼</button>
+                    <label>Bottom Text
+                        <input
+                            type="text"
+                            placeholder="Walk into Mordor"
+                            name="bottomText"
+                            onChange={handleChange}
+                            value={meme.bottomText}
+                        />
+                    </label>
+                </>
+                <button onClick={getRandomMeme}>Get a new meme image 🖼</button>
             </div>
             <div className="meme">
-                <img src={meme.imgUrl} />
+                <img src={randomMeme ? randomMeme?.url : meme.imgUrl} />
                 <span className="top">{meme.topText}</span>
                 <span className="bottom">{meme.bottomText}</span>
             </div>
