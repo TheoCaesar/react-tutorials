@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 import Dice from "./Dice"
 export default function Tenzies(){
-    const [randomNumbers, setRandomNumbers]=useState([])
+    const [randomDices, setRandomDices]=useState([])
     const [diceElement, setDiceElements]=useState([])
-    function generateRandomNumbers(){
+    function generateRandomDices(){
         let rand = [];
-        for (let i = 1; i <= 10; i++){
-            rand.push(Math.ceil(Math.random()*6))
-        }
+        for (let i = 1; i <= 10; i++)
+            rand.push({value:Math.ceil(Math.random()*6), isHeld:false})
         return rand;
     }
     useEffect(()=>{
-        setRandomNumbers(generateRandomNumbers);
+        setRandomDices(generateRandomDices);
     }, [])
-    const DiceElements = randomNumbers.map(
-        (num, i)=><Dice key={i} value={num}/>)
+    const DiceElements = randomDices.map(
+        (dice, i)=> <Dice key={i} value={dice.value} isHeld={dice.isHeld} />)
 
     return (
         <>
@@ -22,7 +21,7 @@ export default function Tenzies(){
                 {DiceElements}
             </div>
             <button id='roll' 
-                onClick={()=>setRandomNumbers(generateRandomNumbers)}
+                onClick={()=>setRandomDices(generateRandomDices)}
             >Roll</button>
         </>
         

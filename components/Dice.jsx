@@ -1,5 +1,5 @@
 export default function Dice(props){
     return (
-        <button>{props.value || 1}</button>
+        <button onClick={()=>console.log(props)}>{props.value}</button>
     )
 }

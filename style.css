@@ -30,15 +30,14 @@ body {
 
             box-shadow: 3px 5px 10px rgb(104, 103, 103);
         }
-
     }
 
     button {
         border-radius: 15px;
         font-size: 2.5em;
-            cursor: pointer;
-            outline: none;
-            border: none;
+        cursor: pointer;
+        outline: none;
+        border: none;
     }
 
     button#roll {
@@ -47,6 +46,9 @@ body {
         padding: 10px 50px;
         width: fit-content;
         margin: 0 auto;
-        border: 10px solid rgb(153, 153, 252);
+
+        :hover {
+            border: 10px solid rgb(153, 153, 252);
+        }
     }
 }
