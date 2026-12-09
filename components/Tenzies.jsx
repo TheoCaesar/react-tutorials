@@ -45,6 +45,12 @@ export default function Tenzies(){
         
     return (
         <>
+            <h1 style={{fontSize: '3.5em'}}>Tenzies</h1>
+            <p style={{fontSize: '1.5em'}}>
+                Roll until all dice are the same. 
+                Click each die to freeze it at its 
+                current value between rolls.
+            </p>
             <div className="dice-wrapper">
                 {DiceElements}
             </div>
