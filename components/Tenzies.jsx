@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Dice from "./Dice"
+// import ReactConfetti from "react-confetti";
 export default function Tenzies(){
     const [randomDices, setRandomDices]=useState(generateRandomDices)
     const [diceElement, setDiceElements]=useState([])
@@ -20,7 +21,13 @@ export default function Tenzies(){
                 {...dice, isHeld: !dice.isHeld} : dice
         }))
     }
-
+    
+    const gameWon = (randomDices.every((dice, i ,arr) => dice.isHeld === true 
+    && dice.value === arr[0].value ) )
+    
+    if(gameWon)
+        console.log('game won')
+    
     function rollDice(){
         setRandomDices(prevDices => prevDices.map(dice => {
                 return dice.isHeld ? 
@@ -44,7 +51,8 @@ export default function Tenzies(){
     )
         
     return (
-        <>
+        <> 
+            {/* {gameWon ? <Confetti/> : null } */}
             <h1 style={{fontSize: '3.5em'}}>Tenzies</h1>
             <p style={{fontSize: '1.5em'}}>
                 Roll until all dice are the same. 
@@ -56,8 +64,7 @@ export default function Tenzies(){
             </div>
             <button id='roll' 
                 onClick={rollDice}
-            >Roll</button>
-        </>
-        
+            >{gameWon ? 'New Game' : 'Roll'}</button>
+        </>        
     )
 }
