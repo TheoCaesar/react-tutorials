@@ -17,8 +17,14 @@ export default function Tenzies(){
         (num, i)=><Dice key={i} value={num}/>)
 
     return (
-        <div className="dice-wrapper">
-            {DiceElements}
-        </div>
+        <>
+            <div className="dice-wrapper">
+                {DiceElements}
+            </div>
+            <button id='roll' 
+                onClick={()=>setRandomNumbers(generateRandomNumbers)}
+            >Roll</button>
+        </>
+        
     )
 }
