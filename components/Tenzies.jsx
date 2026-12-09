@@ -21,6 +21,18 @@ export default function Tenzies(){
         }))
     }
 
+    function rollDice(){
+        setRandomDices(prevDices => prevDices.map(dice => {
+                return dice.isHeld ? 
+                    dice : 
+                    {
+                        ...dice, 
+                        value: Math.ceil(Math.random()*6)
+                    }
+            })
+        )
+    }
+
     const DiceElements = randomDices.map(
         (dice, i)=> {
             return <Dice key={dice.id} 
@@ -29,7 +41,7 @@ export default function Tenzies(){
                 isHeld={dice.isHeld} 
                 handleClick={handleDiceSelect}/>
             }
-        )
+    )
         
     return (
         <>
@@ -37,7 +49,7 @@ export default function Tenzies(){
                 {DiceElements}
             </div>
             <button id='roll' 
-                onClick={()=>setRandomDices(generateRandomDices)}
+                onClick={rollDice}
             >Roll</button>
         </>
         
