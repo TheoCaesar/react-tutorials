@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Dice from "./Dice"
 // import ReactConfetti from "react-confetti";
 export default function Tenzies(){
     const [randomDices, setRandomDices]=useState(generateRandomDices)
     const [diceElement, setDiceElements]=useState([])
+
     function generateRandomDices(){
         let rand = [];
         for (let i = 1; i <= 10; i++)
@@ -25,10 +26,9 @@ export default function Tenzies(){
     const gameWon = (randomDices.every((dice, i ,arr) => dice.isHeld === true 
     && dice.value === arr[0].value ) )
     
-    if(gameWon)
-        console.log('game won')
-    
     function rollDice(event){
+        if (gameWon)
+            console.log(newGame.current);
         if (event.currentTarget.innerText.toLowerCase()=='roll'){
             setRandomDices(prevDices => prevDices.map(dice => {
                     return dice.isHeld ? 
@@ -53,22 +53,32 @@ export default function Tenzies(){
                 handleClick={handleDiceSelect}/>
             }
     )
+
+    const newGame = useRef(null);
+    useEffect(()=>{
+        if (newGame.current !== null)
+            newGame.current.focus();
+    },[gameWon])
         
     return (
         <> 
-            {/* {gameWon ? <Confetti/> : null } */}
-            <h1 style={{fontSize: '3.5em'}}>Tenzies</h1>
-            <p style={{fontSize: '1.5em'}}>
-                Roll until all dice are the same. 
-                Click each die to freeze it at its 
-                current value between rolls.
-            </p>
-            <div className="dice-wrapper">
-                {DiceElements}
-            </div>
+            <>
+                {/* {gameWon ? <Confetti/> : null } */}
+                <h1 style={{fontSize: '3.5em'}}>Tenzies</h1>
+                <p style={{fontSize: '1.5em'}}>
+                    Roll until all dice are the same. 
+                    Click each die to freeze it at its 
+                    current value between rolls.
+                </p>
+                <div className="dice-wrapper">
+                    {DiceElements}
+                </div>
+            </>
             <button id='roll' 
-                onClick={rollDice}
+                className={gameWon ? 'focus' : undefined}
+                onClick={rollDice} ref={newGame}
             >{gameWon ? 'New Game' : 'Roll'}</button>
+            {/* current: {newGame.current} */}
         </>        
     )
 }

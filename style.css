@@ -47,18 +47,23 @@ body {
         cursor: pointer;
         outline: none;
         border: none;
+
     }
+        button:focus-visible {
+            border: 8px solid rgb(169, 169, 249);
+        }
 
     button#roll {
-        background-color: blue;
+        background-color: rgb(0, 0, 248);
         color: white;
         padding: 10px 50px;
         width: fit-content;
         margin: 0 auto;
-
-        :hover {
-            border: 10px solid rgb(153, 153, 252);
-        }
     }
 
+    
+    button#roll.focus {
+        border: 10px solid rgb(173,251, 173);
+        background-color: rgb(1, 53, 1);
+    }
 }
