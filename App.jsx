@@ -3,10 +3,25 @@ import GuessWordTab from "./components/GuessWordTab"
 import Key from "./components/Key"
 
 export default function App(){
-    const [keys, setKeys] = useState(setupKeypad);
     const word = "refactor"
-    const guessWordMasked = word.split('').map((letter, i , arr) => <GuessWordTab key={i} value={letter}/>);
-    const Keyboard = keys.map(key => <Key key={key.id} charCode={key.charCode} isClicked={key.isClicked}/>)
+    const [keys, setKeys] = useState(setupKeypad);
+    const [randomWordArray, setRandomWordArray] = useState(generateCharCodeArray)
+    const GuessWordMasked = randomWordArray.map((element, i) =>  (
+        <GuessWordTab 
+            key={(i+1)*element.charCode} 
+            value={element.charCode} 
+            isVisible={element.isPredicted}
+        />
+    ));
+    const Keyboard = keys.map(key => (
+        <Key 
+            key={key.id} 
+            charCode={key.charCode} 
+            isClicked={key.isClicked}
+            handleClick={handleKeypress}
+        />
+    ))
+    
     function setupKeypad() {
         const keys = [];
         for (let i = 65; i < 91; i++) {
@@ -18,6 +33,23 @@ export default function App(){
         }
         return keys;
     }
+
+    function generateCharCodeArray(){
+        return word.toUpperCase().split('').map(
+            (letter, i, arr) => ({
+                id: (i+1) * arr[i].charCodeAt(),
+                charCode: arr[i].charCodeAt(),
+                isPredicted: false
+            })
+        )
+    }
+
+    function handleKeypress(key) {
+        console.log(key);
+        // if (key.charCode)
+    }
+
+    console.log(randomWordArray)
     return (
         <main className="container">
             <div className="intro">
@@ -37,7 +69,7 @@ export default function App(){
                 <p style={{backgroundColor: 'rgb(80, 80, 247)'}}>Assembly</p>
             </div>
             <div className="masked-wrapper">
-                {guessWordMasked}
+                {GuessWordMasked}
             </div>
             <div className="keyboard">
                 {Keyboard}
