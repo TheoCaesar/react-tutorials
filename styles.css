@@ -1,19 +1,100 @@
 * {
-    margin: 0; padding: 0; box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
     height: 100vh;
     background-color: rgb(36, 36, 36);
+    font-size: 16px;
 }
 
 .container {
     border: 10px solid rgb(244, 235, 235);
     border-radius: 20px;
-    height: 800px;
-    width:  800px;
+    /* height: 650px; */
+    min-width: 620px;
+    max-width: 700px;
     margin: 50px auto;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 50px;
+    color: white;
+    padding: 50px;
+
+    .intro {
+        text-align: center;
+        width: 80%;
+        margin: 0 auto;
+        font-size: 20px;
+
+        h1 {
+            text-transform: capitalize;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            line-height: 25px;
+        }
+    }
+
+    .box {
+        width: 50px;
+        height: 50px;
+        border-radius: 3px;
+        padding: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .langs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px;
+        width: 80%;
+
+        p {
+            padding: 8px;
+            /* background-color: orange; */
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        p.yellow-bg {
+            color: black;
+            background-color: yellow;
+        }
+    }
+
+    .masked-wrapper {
+        display: flex;
+        gap: 4px;
+
+        .box {
+            border-bottom: 5px solid rgb(160, 159, 159);
+            background-color: rgb(66, 65, 65);
+        }
+    }
+
+    .keyboard {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px  ;
+        justify-content: center;
+        color: #000;
+        .box {
+            text-align: center;
+            background-color: rgb(255, 196, 0);
+            font-size: 1.3em;
+            font-weight: bold;
+            width: 45px; height: 45px;
+            cursor: pointer;
+        }
+    }
 }
