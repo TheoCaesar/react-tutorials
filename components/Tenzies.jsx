@@ -28,16 +28,20 @@ export default function Tenzies(){
     if(gameWon)
         console.log('game won')
     
-    function rollDice(){
-        setRandomDices(prevDices => prevDices.map(dice => {
-                return dice.isHeld ? 
-                    dice : 
-                    {
-                        ...dice, 
-                        value: Math.ceil(Math.random()*6)
-                    }
-            })
-        )
+    function rollDice(event){
+        if (event.currentTarget.innerText.toLowerCase()=='roll'){
+            setRandomDices(prevDices => prevDices.map(dice => {
+                    return dice.isHeld ? 
+                        dice : 
+                        {
+                            ...dice, 
+                            value: Math.ceil(Math.random()*6)
+                        }
+                })
+            )
+        } else{
+            setRandomDices(generateRandomDices)
+        }
     }
 
     const DiceElements = randomDices.map(
