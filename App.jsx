@@ -1,7 +1,8 @@
-import Tenzies from "./components/Tenzies";
-
+// import
 export default function App(){
-    return <main className="container">
-        <Tenzies/>
-    </main>
+    return (
+        <main className="container">
+            
+        </main>
+    )
 }
