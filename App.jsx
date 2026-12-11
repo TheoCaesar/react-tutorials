@@ -18,6 +18,7 @@ export default function App(){
             key={key.id} 
             charCode={key.charCode} 
             isClicked={key.isClicked}
+            isCorrect= {key.isCorrect}
             handleClick={handleKeypress}
         />
     ))
@@ -28,6 +29,7 @@ export default function App(){
             keys.push({
                 charCode: i,
                 isClicked: false,
+                isCorrect: null,
                 id: Math.ceil(new Date().valueOf() * Math.random() * i)
             })
         }
@@ -46,7 +48,27 @@ export default function App(){
 
     function handleKeypress(key) {
         console.log(key);
-        // if (key.charCode)
+        if (randomWordArray.some(element => element.charCode === key.charCode)){
+            console.log(String.fromCharCode(key.charCode) + ' is in ' + randomWordArray.map(el => String.fromCharCode(el.charCode)).join(''));
+            setKeys(prevKeys => prevKeys.map(keyEl => (
+                (keyEl.charCode == key.charCode) ? 
+                {...keyEl, isClicked: !keyEl.isClicked, isCorrect: true} : 
+                keyEl
+            )));
+            setRandomWordArray(prevValue => prevValue.map(item => (
+                    (item.charCode == key.charCode) ? 
+                    {...item, isPredicted: !item.isPredicted} :
+                    item
+                ))
+            )
+        } else {
+            console.log(String.fromCharCode(key.charCode) + ' is not in ' + randomWordArray.map(el => String.fromCharCode(el.charCode)).join(''));
+            setKeys(prevKeys => prevKeys.map(keyEl => (
+                (keyEl.charCode == key.charCode) ? 
+                {...keyEl, isClicked: !keyEl.isClicked, isCorrect: false} : 
+                keyEl
+            )))
+        }
     }
 
     console.log(randomWordArray)

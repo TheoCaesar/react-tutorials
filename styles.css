@@ -50,6 +50,8 @@ body {
         display: flex;
         justify-content: center;
         align-items: center;
+        font-size: 1.3em;
+        font-weight: bold;
     }
 
     .langs {
@@ -91,8 +93,6 @@ body {
         .box {
             text-align: center;
             background-color: rgb(255, 196, 0);
-            font-size: 1.3em;
-            font-weight: bold;
             width: 45px; height: 45px;
             cursor: pointer;
         }
