@@ -48,7 +48,6 @@ export default function App(){
         ));        
         setLanguageOptions(collateLanguages);
         setKeys(setupKeypad)
-        // window.console.clear();
     },[word])
 
     function setupKeypad() {
@@ -114,6 +113,12 @@ export default function App(){
                 <p>Guess the word in under {langOptions.length} attempts to keep 
                     the programming world safe from Assembly!</p>
             </div>
+            {isGameOver ? 
+                <div className={((randomWordArray?.every(element => element.isPredicted)) ? 'success': 'failure') + ' toast'}>
+                    <h3>{(randomWordArray?.every(element => element.isPredicted)) ? 'You win!' : 'Game over'}</h3>
+                    <p>{(randomWordArray?.every(element => element.isPredicted)) ? 'Well done' : 'You lose! Better start learning Assembly😌'}</p>
+                </div> : 
+            null}
             <div className="langs">
                 {ListedLanguages}                
             </div>
