@@ -4,17 +4,19 @@ import programLanguages from './language'
 import Key from "./components/Key"
 import language from "./language"
 import Lingua from "./components/Lingua"
-
+import getRandomWord from './diction'
 export default function App(){
-    const word = 'refactor';
+    const word = getRandomWord('easy');
     const [langOptions, setLanguageOptions] = useState(collateLanguages)
     const [keys, setKeys] = useState(setupKeypad);
     const [randomWordArray, setRandomWordArray] = useState(generateCharCodeArray)
+    const isGameOver= langOptions.slice(0, -1).every(element => element.isLost);
     const GuessWordMasked = randomWordArray.map((element, i) =>  (
         <GuessWordTab 
             key={(i+1)*element.charCode} 
             value={element.charCode} 
             isVisible={element.isPredicted}
+            isGameOver={isGameOver}
         />
     ));
     const Keyboard = keys.map(key => (
@@ -50,7 +52,7 @@ export default function App(){
     }
 
     function collateLanguages() {
-        return programLanguages.map(lang => ({...lang, isLost: false }))
+        return programLanguages.slice(3).map(lang => ({...lang, isLost: false }))
     }
 
     function generateCharCodeArray(){
@@ -66,7 +68,7 @@ export default function App(){
     function handleKeypress(key) {
         // console.log(key);
         if(key.isClicked)
-            return
+            return 
         if (randomWordArray.some(element => element.charCode === key.charCode)){
             setKeys(prevKeys => prevKeys.map(keyEl => (
                 (keyEl.charCode == key.charCode) ? 
@@ -91,16 +93,20 @@ export default function App(){
                     
                     return (i == latestLostLangIndex) ? {...lang, isLost: true} : lang;
                 }
-            ))
+            ));
+
+            if (isGameOver){
+                setRandomWordArray(prevLetters => prevLetters.map(
+                    letter => ({...letter, isGameOver: true})))
+            }
         }
     }
 
-    console.log(langOptions)
     return (
         <main className="container">
             <div className="intro">
                 <h1>assembly : endgame</h1>
-                <p>Guess the word in under {langOptions.length - 1} attempts to keep 
+                <p>Guess the word in under {langOptions.length} attempts to keep 
                     the programming world safe from Assembly!</p>
             </div>
             <div className="langs">
