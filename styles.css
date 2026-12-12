@@ -61,6 +61,18 @@ body {
         gap: 2px;
         width: 80%;
 
+        .lingua {
+            display: flex;
+            position: relative;
+
+            .bomb {
+                position: absolute;
+                text-align: center;
+                background-color: rgba(255, 255, 255, 0.358);
+                width: 100%;
+            }
+        }
+
         p {
             padding: 8px;
             /* background-color: orange; */
@@ -77,6 +89,9 @@ body {
     .masked-wrapper {
         display: flex;
         gap: 4px;
+        overflow-y: scroll;
+        width: 100%;
+        justify-content: center;
 
         .box {
             border-bottom: 5px solid rgb(160, 159, 159);
