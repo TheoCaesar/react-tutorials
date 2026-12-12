@@ -1,7 +1,7 @@
 export default function GuessWordTab({value, isVisible, isGameOver}) {
     const styling = {
         display: (isVisible || isGameOver) ? 'block' : 'none',
-        color: isGameOver ? 'red' : 'white'
+        color: isGameOver && isVisible ? 'green' : (isGameOver && !isVisible) ? 'red' : 'white'
     }
     return (
         <div className="box">

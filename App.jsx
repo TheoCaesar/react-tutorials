@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { nanoid } from "nanoid";
 import GuessWordTab from "./components/GuessWordTab"
 import programLanguages from './language'
@@ -7,12 +7,12 @@ import language from "./language"
 import Lingua from "./components/Lingua"
 import getRandomWord from './diction'
 export default function App(){
-    const [word, setWord] = useState(getRandomWord('easy'));
+    const [word, setWord] = useState(()=>getRandomWord('easy'));
     const [langOptions, setLanguageOptions] = useState(collateLanguages)
     const [keys, setKeys] = useState(setupKeypad);
-    const [randomWordArray, setRandomWordArray] = useState(generateCharCodeArray)
-    const isGameOver= langOptions.slice(0, -1).every(element => element.isLost);
-    const GuessWordMasked = randomWordArray.map((element, i) =>  (
+    const [randomWordArray, setRandomWordArray] = useState(null)
+    const isGameOver= langOptions?.slice(0, -1).every(element => element.isLost) || randomWordArray?.every(element => element.isPredicted);
+    const GuessWordMasked = randomWordArray?.map((element, i) =>  (
         <GuessWordTab 
             key={nanoid()} 
             value={element.charCode} 
@@ -21,8 +21,7 @@ export default function App(){
         />
     ));
     const Keyboard = keys.map(key => (
-        <Key 
-            key={nanoid()} 
+        <Key key={nanoid()} 
             charCode={key.charCode} 
             isClicked={key.isClicked}
             isCorrect= {key.isCorrect}
@@ -38,7 +37,20 @@ export default function App(){
             isLost={lang.isLost}
         />
     ))
-    
+
+    useEffect(()=>{
+        setRandomWordArray(word.toUpperCase().split('').map(
+            (letter, i, arr) => ({
+                id: nanoid(),
+                charCode: arr[i].charCodeAt(),
+                isPredicted: false
+            })
+        ));        
+        setLanguageOptions(collateLanguages);
+        setKeys(setupKeypad)
+        // window.console.clear();
+    },[word])
+
     function setupKeypad() {
         const keys = [];
         for (let i = 65; i < 91; i++) {
@@ -56,16 +68,6 @@ export default function App(){
         return programLanguages.slice(6).map(lang => ({...lang, isLost: false }))
     }
 
-    function generateCharCodeArray(){
-        return word.toUpperCase().split('').map(
-            (letter, i, arr) => ({
-                id: nanoid(),
-                charCode: arr[i].charCodeAt(),
-                isPredicted: false
-            })
-        )
-    }
-    // console.log(langOptions)
     function handleKeypress(key) {
         if(key.isClicked || langOptions.slice(0,-1).every(lang => lang.isLost))
             return 
@@ -80,7 +82,7 @@ export default function App(){
                     {...item, isPredicted: !item.isPredicted} :
                     item
                 ))
-            )
+            )            
         } else {
             setKeys(prevKeys => prevKeys.map(keyEl => (
                 (keyEl.charCode == key.charCode) ? 
@@ -104,11 +106,7 @@ export default function App(){
 
     function resetGame(){
         setWord(()=>getRandomWord('easy'));
-        setRandomWordArray(generateCharCodeArray);
-        setLanguageOptions(collateLanguages);
-        setKeys(setupKeypad)
     }
-    console.dir(word);
     return (
         <main className="container">
             <div className="intro">
@@ -120,7 +118,7 @@ export default function App(){
                 {ListedLanguages}                
             </div>
             <div className="masked-wrapper">
-                {GuessWordMasked}
+                {randomWordArray && GuessWordMasked}
             </div>
             <div className="keyboard">
                 {Keyboard}

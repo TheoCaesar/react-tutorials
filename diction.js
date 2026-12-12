@@ -22,6 +22,6 @@ const words = {
 }
 
 export default function getRandomWord(difficulty){
-    const randomIndex = Math.floor(Math.random()* words[difficulty].length)
+    const randomIndex = Math.floor(Math.random()* words[difficulty].length);
     return words[difficulty][randomIndex]
 }
