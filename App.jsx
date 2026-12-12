@@ -7,7 +7,7 @@ import language from "./language"
 import Lingua from "./components/Lingua"
 import getRandomWord from './diction'
 export default function App(){
-    const [word, setWord] = useState(()=>getRandomWord('easy'));
+    const [word, setWord] = useState(()=>getRandomWord('hard'));
     const [langOptions, setLanguageOptions] = useState(collateLanguages)
     const [keys, setKeys] = useState(setupKeypad);
     const [randomWordArray, setRandomWordArray] = useState(null)
@@ -64,7 +64,7 @@ export default function App(){
     }
 
     function collateLanguages() {
-        return programLanguages.slice(6).map(lang => ({...lang, isLost: false }))
+        return programLanguages.map(lang => ({...lang, isLost: false }))
     }
 
     function handleKeypress(key) {
