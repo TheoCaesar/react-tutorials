@@ -104,7 +104,7 @@ export default function App(){
     }
 
     function resetGame(){
-        setWord(()=>getRandomWord('easy'));
+        setWord(()=>getRandomWord('hard'));
     }
     return (
         <main className="container">
