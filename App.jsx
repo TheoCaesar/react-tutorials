@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { nanoid } from "nanoid";
 import GuessWordTab from "./components/GuessWordTab"
 import programLanguages from './language'
@@ -7,6 +7,7 @@ import language from "./language"
 import Lingua from "./components/Lingua"
 import getRandomWord from './diction'
 export default function App(){
+    const newGameBtn = useRef();
     const [word, setWord] = useState(()=>getRandomWord('hard'));
     const [langOptions, setLanguageOptions] = useState(collateLanguages)
     const [keys, setKeys] = useState(setupKeypad);
@@ -49,6 +50,10 @@ export default function App(){
         setLanguageOptions(collateLanguages);
         setKeys(setupKeypad)
     },[word])
+
+    useEffect(()=> {
+        newGameBtn.current?.scrollIntoView();
+    }, [isGameOver])
 
     function setupKeypad() {
         const keys = [];
@@ -128,7 +133,7 @@ export default function App(){
             <div className="keyboard">
                 {Keyboard}
             </div>
-            {isGameOver ? <button onClick={resetGame}>new game</button> : undefined}
+            {isGameOver ? <button onClick={resetGame} ref={newGameBtn}>new game</button> : undefined}
         </main>
     );
 }
